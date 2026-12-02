@@ -11,7 +11,6 @@ public class Solver
     /**
      * Receives the puzzle input as an open BufferedReader and a map to populate.
      * Parses each line as a Long and tallies occurrences into counts.
-     * Replace this implementation with your solution.
      */
     public void solve(BufferedReader reader, Map<Long, Integer> counts) throws IOException
     {
