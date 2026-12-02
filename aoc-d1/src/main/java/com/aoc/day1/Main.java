@@ -26,13 +26,15 @@ public class Main
         }
 
         Map<Long, Integer> counts = new HashMap<>();
-        long keyCount = 0;
+        long mostCommonKeyValue = 0;
+        long leastCommonKeyValue = 0;
 
         try (BufferedReader reader = Files.newBufferedReader(inputPath))
         {
             Solver solver = new Solver();
             solver.solve(reader, counts);
-            keyCount = solver.computeValue(counts, 3);
+            mostCommonKeyValue = solver.computeMostCommonValue(counts, 3);
+            leastCommonKeyValue = solver.computeLeastCommonValue(counts, 3);
         }
         catch (IOException e)
         {
@@ -42,6 +44,7 @@ public class Main
 
         // TODO: compute and print your answer from counts
         System.out.println("Unique numbers: " + counts.size());
-        System.out.println("Key calculation: " + keyCount);
+        System.out.println("Most common keys product: " + mostCommonKeyValue);
+        System.out.println("Least common keys product: " + leastCommonKeyValue);
     }
 }

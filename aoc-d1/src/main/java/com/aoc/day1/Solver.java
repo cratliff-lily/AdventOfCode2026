@@ -39,7 +39,7 @@ public class Solver
         }
     }
 
-    public long computeValue(Map<Long, Integer> count, Integer keyCount)
+    public long computeMostCommonValue(Map<Long, Integer> count, Integer keyCount)
     {
         int keyValue;
 
@@ -52,12 +52,35 @@ public class Solver
                 .toList();
 
         // Multiply the counts of the first three entries.
-        long product = top.stream().limit(3)
+        long product = top.stream().limit(keyCount)
         .mapToLong(Map.Entry::getKey)   // use long so the product has room to grow
         .reduce(1L, (a, b) -> a * b);     // start at 1, multiply each count in
 
-        System.out.println("Key Map: " + top.toString());
+        System.out.println("Most Common Key Map: " + top.toString());
    
         return product;
     }
+
+        public long computeLeastCommonValue(Map<Long, Integer> count, Integer keyCount)
+    {
+        int keyValue;
+
+        // Ordered from least common to most common.
+        List<Map.Entry<Long, Integer>> bottom =
+            count.entrySet().stream()
+                .sorted(Map.Entry.<Long, Integer>comparingByValue()
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .limit(keyCount)
+                .toList();
+                
+        // Multiply the counts of the first three entries.
+        long product = bottom.stream().limit(keyCount)
+        .mapToLong(Map.Entry::getKey)   // use long so the product has room to grow
+        .reduce(1L, (a, b) -> a * b);     // start at 1, multiply each count in
+
+        System.out.println("Least Common Key Map: " + bottom.toString());
+   
+        return product;
+    }
+
 }
