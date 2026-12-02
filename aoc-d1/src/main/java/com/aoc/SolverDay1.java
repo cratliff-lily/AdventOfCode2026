@@ -1,11 +1,11 @@
-package com.aoc.day1;
+package com.aoc;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public class Solver
+public class SolverDay1
 {
 
     /**
