@@ -120,5 +120,9 @@ public class Main
         SolverDay2 solver = new SolverDay2();
         long total = solver.totalDistance(program);
         System.out.println("Total distance: " + total);
+        
+        String longProgram = solver.reorder(program);
+        total = solver.totalDistance(longProgram);
+        System.out.println("Maximum distance: " + total);
     }
 }
