@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Main
@@ -57,6 +59,7 @@ public class Main
         {
             case 1 -> ProblemDay1(filename);
             case 2 -> ProblemDay2(filename);
+            case 3 -> ProblemDay3(filename);
             default ->
             {
                 System.err.println("No implementation for day " + day);
@@ -124,5 +127,42 @@ public class Main
         String longProgram = solver.reorder(program);
         total = solver.totalDistance(longProgram);
         System.out.println("Maximum distance: " + total);
+    }
+
+    private static void ProblemDay3(String filename)
+    {
+        Path inputPath = Path.of(filename);
+        if (!Files.exists(inputPath))
+        {
+            System.err.println("File not found: " + inputPath);
+            System.exit(1);
+        }
+
+        List<boolean[]> grid = new ArrayList<>();
+
+        try (BufferedReader reader = Files.newBufferedReader(inputPath))
+        {
+            String line;
+            while ((line = reader.readLine()) != null)
+            {
+                boolean[] row = new boolean[line.length()];
+                for (int i = 0; i < line.length(); i++)
+                {
+                    row[i] = line.charAt(i) == '#';
+                }
+                grid.add(row);
+            }
+        }
+        catch (IOException e)
+        {
+            System.err.println("Failed to read file: " + e.getMessage());
+            System.exit(1);
+        }
+
+        SolverDay3 solver = new SolverDay3();
+        long count = solver.computeSquareCount(grid);
+        System.out.println("Square count: " + count);
+        long rotatedCount = solver.computeRotatedSquareCount(grid);
+        System.out.println("Rotated square count: " + rotatedCount);
     }
 }
