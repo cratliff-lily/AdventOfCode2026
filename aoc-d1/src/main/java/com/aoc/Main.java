@@ -60,6 +60,7 @@ public class Main
             case 1 -> ProblemDay1(filename);
             case 2 -> ProblemDay2(filename);
             case 3 -> ProblemDay3(filename);
+            case 4 -> ProblemDay4(filename);
             default ->
             {
                 System.err.println("No implementation for day " + day);
@@ -164,5 +165,39 @@ public class Main
         System.out.println("Square count: " + count);
         long rotatedCount = solver.computeRotatedSquareCount(grid);
         System.out.println("Rotated square count: " + rotatedCount);
+    }
+
+    private static void ProblemDay4(String filename)
+    {
+        Path inputPath = Path.of(filename);
+        if (!Files.exists(inputPath))
+        {
+            System.err.println("File not found: " + inputPath);
+            System.exit(1);
+        }
+
+        SolverDay4 solver = new SolverDay4();
+
+        try (BufferedReader reader = Files.newBufferedReader(inputPath))
+        {
+            long total = solver.totalInstructions(reader);
+            System.out.println("Total instructions: " + total);
+        }
+        catch (IOException e)
+        {
+            System.err.println("Failed to read file: " + e.getMessage());
+            System.exit(1);
+        }
+
+        try (BufferedReader reader = Files.newBufferedReader(inputPath))
+        {
+            long total = solver.totalSingleBarcodeInstructions(reader);
+            System.out.println("Total single barcode instructions: " + total);
+        }
+        catch (IOException e)
+        {
+            System.err.println("Failed to read file: " + e.getMessage());
+            System.exit(1);
+        }
     }
 }
